@@ -1,0 +1,37 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#16213e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Dancing Bear silhouette -->
+  <g transform="translate(280, 180) scale(4.5)" fill="#e63946">
+    <!-- Body -->
+    <ellipse cx="50" cy="70" rx="28" ry="35" transform="rotate(-10 50 70)"/>
+
+    <!-- Head -->
+    <ellipse cx="38" cy="28" rx="22" ry="20" transform="rotate(-15 38 28)"/>
+
+    <!-- Raised arm -->
+    <ellipse cx="25" cy="45" rx="10" ry="22" transform="rotate(-45 25 45)"/>
+    <circle cx="12" cy="28" r="8"/>
+
+    <!-- Back arm -->
+    <ellipse cx="70" cy="55" rx="10" ry="18" transform="rotate(30 70 55)"/>
+
+    <!-- Ear -->
+    <ellipse cx="52" cy="8" rx="10" ry="9"/>
+
+    <!-- Legs -->
+    <ellipse cx="35" cy="105" rx="11" ry="14"/>
+    <ellipse cx="65" cy="115" rx="12" ry="14"/>
+  </g>
+
+  <!-- Text -->
+  <text x="512" y="920" text-anchor="middle" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="white">GRATEFUL DEAD</text>
+  <text x="512" y="990" text-anchor="middle" font-family="Arial, sans-serif" font-size="48" fill="#adb5bd">RADIO</text>
+</svg>
