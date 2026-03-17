@@ -2,7 +2,6 @@ import SwiftUI
 
 struct DancingBearView: View {
     @EnvironmentObject var audioPlayer: AudioPlayerService
-    @State private var animationPhase: Double = 0
 
     let colors: [Color] = [
         Color(hex: "e63946"),
@@ -20,20 +19,13 @@ struct DancingBearView: View {
 
     var body: some View {
         ZStack {
-            // Bear body
+            // Bear body (static - no animation)
             BearShape()
                 .fill(bearColor)
                 .frame(width: 80, height: 100)
                 .shadow(color: .black.opacity(0.3), radius: 8, y: 4)
-                .offset(y: audioPlayer.isPlaying ? -8 * sin(animationPhase * 2) : 0)
-                .rotationEffect(.degrees(audioPlayer.isPlaying ? 3 * sin(animationPhase * 2) : 0))
         }
         .frame(height: 120)
-        .onAppear {
-            withAnimation(.linear(duration: 0.5).repeatForever(autoreverses: false)) {
-                animationPhase = .pi
-            }
-        }
     }
 }
 

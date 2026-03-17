@@ -2,18 +2,28 @@ import SwiftUI
 
 struct ControlsView: View {
     @EnvironmentObject var audioPlayer: AudioPlayerService
+    @EnvironmentObject var favorites: FavoritesManager
+
+    var isFavorite: Bool {
+        guard let show = audioPlayer.currentShow, let track = audioPlayer.currentTrack else {
+            return false
+        }
+        return favorites.isFavorite(show: show, track: track)
+    }
 
     var body: some View {
         HStack(spacing: 40) {
-            // Skip back (for future use)
+            // Favorite button
             Button {
-                // Could implement previous track
+                if let show = audioPlayer.currentShow, let track = audioPlayer.currentTrack {
+                    favorites.toggleFavorite(show: show, track: track)
+                }
             } label: {
-                Image(systemName: "backward.fill")
+                Image(systemName: isFavorite ? "heart.fill" : "heart")
                     .font(.title2)
             }
-            .foregroundColor(.white.opacity(0.5))
-            .disabled(true)
+            .foregroundColor(isFavorite ? Color(hex: "e63946") : .white)
+            .disabled(audioPlayer.currentTrack == nil)
 
             // Play/Pause
             Button {
@@ -56,5 +66,6 @@ struct ControlsView: View {
         Color(hex: "1a1a2e")
         ControlsView()
             .environmentObject(AudioPlayerService())
+            .environmentObject(FavoritesManager())
     }
 }

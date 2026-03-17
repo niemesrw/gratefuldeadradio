@@ -3,6 +3,7 @@ import SwiftUI
 struct ContentView: View {
     @EnvironmentObject var audioPlayer: AudioPlayerService
     @State private var showBrowser = false
+    @State private var showFavorites = false
 
     var body: some View {
         NavigationStack {
@@ -47,6 +48,13 @@ struct ContentView: View {
             .navigationTitle("Grateful Dead Radio")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button {
+                        showFavorites = true
+                    } label: {
+                        Image(systemName: "heart.fill")
+                    }
+                }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
                         showBrowser = true
@@ -57,6 +65,9 @@ struct ContentView: View {
             }
             .sheet(isPresented: $showBrowser) {
                 BrowseView()
+            }
+            .sheet(isPresented: $showFavorites) {
+                FavoritesView()
             }
         }
         .tint(Color(hex: "e63946"))

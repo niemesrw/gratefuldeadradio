@@ -1,0 +1,12 @@
+# App Store Connect metadata
+app_identifier "com.blanxlait.gratefuldeadradio"
+
+# App information
+primary_category "MUSIC"
+secondary_category "ENTERTAINMENT"
+
+# Copyright
+copyright "2026 blanxlait"
+
+# Age rating (all set to none/no)
+app_rating_config_path "./fastlane/rating_config.json"
